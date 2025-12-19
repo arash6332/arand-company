@@ -1,0 +1,29 @@
+# File: quicktasks.py
+# Project Name: QuickTasks
+# Description: A simple command-line task manager
+
+tasks = []
+
+def show_tasks():
+    if not tasks:
+        print("No tasks available.")
+    else:
+        print("Your Tasks:")
+        for i, task in enumerate(tasks, 1):
+            print(f"{i}. {task}")
+
+def add_task(task):
+    tasks.append(task)
+    print(f"Task '{task}' added.")
+
+def remove_task(index):
+    try:
+        removed = tasks.pop(index - 1)
+        print(f"Task '{removed}' removed.")
+    except IndexError:
+        print("Invalid task number.")
+
+def main():
+    while True:
+        print("\nQuickTasks Menu:")
+        prin
